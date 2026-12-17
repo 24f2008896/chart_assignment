@@ -1,45 +1,34 @@
-# Chart Revenue Extraction Instructions
+# Automated Chart Extraction Agent
 
-## Assignment objective
+## Objective
+Extract exact revenue values from the interactive assignment chart and publish them to a public GitHub repository.
 
-Extract the exact revenue values from the interactive chart provided by the assignment and save them in report.json.
+## Instructions
 
-## Extraction procedure
+1. Access the authorized GA6 environment.
+2. Open the assignment page using the authenticated browser session.
+3. Check whether the interactive chart is available.
+4. If unavailable, wait 30 seconds and check again.
+5. Continue checking until the chart becomes available or the assignment deadline is reached.
+6. Once available, inspect the chart and identify:
+   - Assignment ID
+   - Every date code
+   - The exact revenue associated with each date code
+7. Extract the actual underlying chart values. Do not estimate values from visual bar heights.
+8. Verify that every date code has a corresponding revenue value.
+9. Ensure revenue values are whole-dollar integers.
+10. Create report.json using the required JSON structure.
+11. Create README.md explaining the project.
+12. Create extract.txt containing the extraction script or reproducible extraction instructions.
+13. Publish all three files in the public GitHub repository in one commit.
+14. Obtain the permanent GitHub URL for report.json at that specific commit.
+15. Submit that permalink through the assignment interface.
 
-1. Open the assignment page using the authorized browser session.
-2. Wait until the interactive chart becomes available.
-3. Identify the assignment ID displayed on the chart.
-4. Inspect the interactive chart to identify all date codes.
-5. Hover over each chart data point or bar to display its tooltip.
-6. Record the exact revenue value displayed for each date code.
-7. If the chart exposes underlying data through its authorized page interface, use that data to verify the tooltip values.
-8. Do not estimate values from bar heights.
-9. Check that every required date code has been recorded.
-10. Convert revenue values into whole-dollar integers, following the chart's displayed units and precision.
-11. Create report.json using the following structure:
+## Important validation rules
 
-{
-  "assignment": "ACTUAL-ASSIGNMENT-ID",
-  "values": {
-    "D01": 12345,
-    "D02": 67890
-  }
-}
-
-12. Replace the example assignment ID and values with the actual extracted information.
-13. Validate the JSON syntax.
-14. Publish report.json, README.md, and extract.txt in the public GitHub repository.
-15. Submit the permanent commit-specific GitHub permalink to report.json.
-
-## Accuracy requirements
-
-- Record every date code.
-- Use exact revenue values.
-- Do not invent or estimate missing data.
-- Store values as integers.
-- Ensure all three required files are published.
-- Do not include student emails, authentication tokens, or private sign-in links.
-
-## Completion
-
-The extraction is complete when the public GitHub repository contains all three files and the permanent report.json permalink has been submitted successfully.
+- Never invent missing values.
+- Never round estimated chart values.
+- Do not omit date codes.
+- Do not expose student emails, authentication tokens, or private links.
+- Verify the published JSON before submitting.
+- Finish before the assignment deadline.
