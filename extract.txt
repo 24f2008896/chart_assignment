@@ -1,0 +1,45 @@
+# Chart Revenue Extraction Instructions
+
+## Assignment objective
+
+Extract the exact revenue values from the interactive chart provided by the assignment and save them in report.json.
+
+## Extraction procedure
+
+1. Open the assignment page using the authorized browser session.
+2. Wait until the interactive chart becomes available.
+3. Identify the assignment ID displayed on the chart.
+4. Inspect the interactive chart to identify all date codes.
+5. Hover over each chart data point or bar to display its tooltip.
+6. Record the exact revenue value displayed for each date code.
+7. If the chart exposes underlying data through its authorized page interface, use that data to verify the tooltip values.
+8. Do not estimate values from bar heights.
+9. Check that every required date code has been recorded.
+10. Convert revenue values into whole-dollar integers, following the chart's displayed units and precision.
+11. Create report.json using the following structure:
+
+{
+  "assignment": "ACTUAL-ASSIGNMENT-ID",
+  "values": {
+    "D01": 12345,
+    "D02": 67890
+  }
+}
+
+12. Replace the example assignment ID and values with the actual extracted information.
+13. Validate the JSON syntax.
+14. Publish report.json, README.md, and extract.txt in the public GitHub repository.
+15. Submit the permanent commit-specific GitHub permalink to report.json.
+
+## Accuracy requirements
+
+- Record every date code.
+- Use exact revenue values.
+- Do not invent or estimate missing data.
+- Store values as integers.
+- Ensure all three required files are published.
+- Do not include student emails, authentication tokens, or private sign-in links.
+
+## Completion
+
+The extraction is complete when the public GitHub repository contains all three files and the permanent report.json permalink has been submitted successfully.
